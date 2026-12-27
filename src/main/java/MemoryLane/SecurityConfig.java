@@ -49,9 +49,10 @@ public class SecurityConfig {
         CorsConfiguration configuration = new CorsConfiguration();
 
         configuration.setAllowedOrigins(Arrays.asList(
-            "http://127.0.0.1:5500",
-            "http://localhost:5500"
-        ));
+    "http://127.0.0.1:5500",
+    "http://localhost:5500",
+    "https://memorylane-ynuk.netlify.app"
+));
 
         configuration.setAllowedMethods(Arrays.asList(
             "GET", "POST", "PUT", "DELETE", "OPTIONS"

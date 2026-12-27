@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:8080";
+const API_URL = "https://memorylane-production-9e2a2c56.up.railway.app";
 
 async function checkLogin() {
     try {
