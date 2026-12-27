@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemoryLane - Family Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section class="login-container">
+
+        <h1>Join MemoryLane</h1>
+
+        <p>Create your family account ❤️</p>
+
+        <form id="registerForm">
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Your name"
+                required
+            >
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Your invited email address"
+                required
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Create password (minimum 8 characters)"
+                minlength="8"
+                required
+            >
+
+            <input
+                type="text"
+                id="inviteCode"
+                placeholder="Your invitation code"
+                required
+            >
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <p>
+            Already have an account?
+            <a href="login.html">Login here</a>
+        </p>
+
+    </section>
+
+    <script>
+
+        document.getElementById("registerForm")
+            .addEventListener("submit", async function(event) {
+
+                event.preventDefault();
+
+                const message = document.getElementById("message");
+
+                const data = {
+                    name: document.getElementById("name").value,
+                    email: document.getElementById("email").value,
+                    password: document.getElementById("password").value,
+                    inviteCode: document.getElementById("inviteCode").value
+                };
+
+                try {
+
+                    const response = await fetch(
+                        "http://127.0.0.1:8080/api/auth/register",
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify(data)
+                        }
+                    );
+
+                    const result = await response.text();
+
+                    if (response.ok) {
+                        message.textContent = result;
+                        document.getElementById("registerForm").reset();
+                    } else {
+                        message.textContent = result;
+                    }
+
+                } catch (error) {
+                    message.textContent = "Unable to connect to the server.";
+                }
+
+            });
+
+    </script>
+
+</body>
+</html>

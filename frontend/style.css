@@ -1,0 +1,2457 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, serif;
+    background-color: #FAF7F0;
+    color: #493B32;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background-color: #FAF7F0;
+}
+
+.logo {
+    font-size: 26px;
+    color: #594438;
+}
+
+.logo span {
+    color: #B98770;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #756458;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #B98770;
+}
+
+.add-button {
+    background-color: #795B4A;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.hero {
+    text-align: center;
+    padding: 110px 20px 120px;
+    background: linear-gradient(135deg, #F1E6D7, #E8D5C3);
+}
+
+.small-heading,
+.section-label {
+    color: #A77B64;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-family: Arial, sans-serif;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: 58px;
+    line-height: 1.25;
+    color: #594438;
+}
+
+.hero h1 span {
+    color: #AD806B;
+    font-style: italic;
+}
+
+.hero-description {
+    max-width: 500px;
+    margin: 22px auto 32px;
+    line-height: 1.8;
+    color: #79695E;
+    font-size: 16px;
+}
+
+.explore-button {
+    display: inline-block;
+    text-decoration: none;
+    background-color: #795B4A;
+    color: white;
+    padding: 15px 28px;
+    border-radius: 30px;
+}
+
+.categories,
+.memories {
+    padding: 75px 8%;
+    text-align: center;
+}
+
+.categories h2,
+.memories h2 {
+    font-size: 34px;
+    margin-bottom: 38px;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.category-card {
+    background-color: #FFFFFF;
+    padding: 32px 20px;
+    border-radius: 16px;
+    border: 1px solid #EDE3D8;
+    transition: transform 0.3s;
+}
+
+.category-card:hover {
+    transform: translateY(-6px);
+}
+
+.category-card span {
+    font-size: 32px;
+}
+
+.category-card h3 {
+    margin: 15px 0 8px;
+    font-size: 19px;
+}
+
+.category-card p {
+    color: #89796D;
+    font-size: 14px;
+}
+
+.empty-state {
+    background-color: #FFFFFF;
+    padding: 55px 20px;
+    border-radius: 18px;
+    border: 1px dashed #D8C4B2;
+}
+
+.empty-state span {
+    font-size: 42px;
+}
+
+.empty-state h3 {
+    margin: 15px 0 10px;
+}
+
+.empty-state p {
+    color: #89796D;
+}
+
+footer {
+    text-align: center;
+    padding: 28px;
+    background-color: #EDE2D5;
+    color: #796458;
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    text-align: left;
+}
+
+.memory-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #EDE3D8;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.memory-card h3 {
+    color: #594438;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.memory-card p {
+    color: #79695E;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.photo-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.memory-photo {
+    width: 100%;
+    max-width: 250px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+@media (max-width: 700px) {
+    .memory-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.add-memory-section {
+    padding: 75px 20px;
+    background-color: #F1E6D7;
+    text-align: center;
+}
+
+.add-memory-section h2 {
+    font-size: 34px;
+    margin-bottom: 30px;
+}
+
+#memoryForm {
+    max-width: 550px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    text-align: left;
+}
+
+#memoryForm label {
+    display: block;
+    margin: 15px 0 8px;
+    color: #594438;
+}
+
+#memoryForm input,
+#memoryForm textarea,
+#memoryForm select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #D8C4B2;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+#memoryForm textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.save-button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px;
+    background-color: #795B4A;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+#formMessage {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.upload-section {
+    padding: 75px 20px;
+    background-color: #FAF7F0;
+    text-align: center;
+}
+
+.upload-section h2 {
+    font-size: 34px;
+    margin-bottom: 30px;
+}
+
+#photoForm {
+    max-width: 550px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    text-align: left;
+    border: 1px solid #EDE3D8;
+}
+
+#photoForm label {
+    display: block;
+    margin: 15px 0 8px;
+    color: #594438;
+}
+
+#photoForm input,
+#photoForm select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #D8C4B2;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+#photoMessage {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.memory-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(40, 30, 25, 0.65);
+    overflow-y: auto;
+    padding: 40px 15px;
+}
+
+.memory-modal-content {
+    background: #FAF7F0;
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 40px;
+    border-radius: 20px;
+    position: relative;
+    text-align: center;
+}
+
+.close-modal {
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    border: none;
+    background: none;
+    font-size: 32px;
+    color: #795B4A;
+    cursor: pointer;
+}
+
+.memory-modal-content h2 {
+    font-size: 32px;
+    margin: 20px 0;
+    color: #594438;
+}
+
+.memory-modal-content p {
+    color: #79695E;
+    margin: 12px 0;
+    line-height: 1.7;
+}
+
+.detail-photos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.detail-photos img {
+    width: 100%;
+    max-width: 280px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.memory-card {
+    cursor: pointer;
+}
+
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0 35px;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    border: 1px solid #D8C4B2;
+    border-radius: 25px;
+    background-color: white;
+    color: #795B4A;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: #795B4A;
+    color: white;
+}
+.search-container {
+    max-width: 500px;
+    margin: 0 auto 30px;
+}
+
+#searchMemory {
+    width: 100%;
+    padding: 14px 20px;
+    border: 1px solid #D8C4B2;
+    border-radius: 30px;
+    background-color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+#searchMemory:focus {
+    border-color: #795B4A;
+    box-shadow: 0 0 8px rgba(121, 91, 74, 0.2);
+}
+
+/* MemoryLane Login Page */
+
+.login-container {
+    max-width: 420px;
+    margin: 100px auto;
+    padding: 40px;
+    background-color: white;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(73, 59, 50, 0.12);
+    text-align: center;
+}
+
+.login-container h1 {
+    color: #795B4A;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.login-container p {
+    color: #493B32;
+    margin-bottom: 25px;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 18px;
+    border: 1px solid #D8C4B2;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.login-container button {
+    width: 100%;
+    padding: 14px;
+    background-color: #795B4A;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.login-container button:hover {
+    background-color: #604535;
+}
+
+#message {
+    margin-top: 18px;
+}
+.logout-btn {
+    padding: 10px 20px;
+    background-color: #795B4A;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.logout-btn:hover {
+    background-color: #604535;
+}
+#welcomeMember {
+    color: #795B4A;
+    font-size: 15px;
+    font-weight: bold;
+    margin-left: 15px;
+}
+
+/* ================================
+   MEMORYLANE INVITATION PAGE
+================================ */
+
+.invite-page {
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px 15px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #FAF7F0;
+    font-family: Georgia, serif;
+}
+
+.invite-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 45px 35px;
+    box-sizing: border-box;
+    text-align: center;
+    background: #FFFFFF;
+    border: 1px solid #D8C4B2;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(73, 59, 50, 0.12);
+}
+
+.invite-icon {
+    font-size: 55px;
+    color: #B98770;
+    margin-bottom: 10px;
+}
+
+.invite-card h1 {
+    color: #795B4A;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.invite-subtitle {
+    color: #806F63;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.invite-card label {
+    display: block;
+    text-align: left;
+    color: #493B32;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.invite-card input {
+    width: 100%;
+    padding: 14px;
+    box-sizing: border-box;
+    border: 1px solid #D8C4B2;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+    margin-bottom: 20px;
+    background: #FAF7F0;
+}
+
+.invite-card input:focus {
+    border-color: #B98770;
+}
+
+.generate-btn,
+.invite-result button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #795B4A;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.generate-btn:hover,
+.invite-result button:hover {
+    background: #B98770;
+}
+
+.invite-result {
+    margin-top: 25px;
+    color: #493B32;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.invite-result h3 {
+    color: #795B4A;
+}
+
+.invite-result h2 {
+    padding: 15px;
+    background: #F1E6D7;
+    color: #795B4A;
+    border: 1px dashed #B98770;
+    border-radius: 8px;
+    font-size: 20px;
+}
+
+.back-home {
+    display: inline-block;
+    margin-top: 25px;
+    color: #795B4A;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-home:hover {
+    color: #B98770;
+}
+
+/* Family Dashboard */
+
+.family-dashboard {
+    padding: 55px 8%;
+    text-align: center;
+    background-color: #F1E6D7;
+    margin: 35px 0;
+}
+
+.dashboard-heading h2 {
+    color: #795B4A;
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.dashboard-heading > p:last-child {
+    color: #79685C;
+    margin-bottom: 30px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.dashboard-card {
+    background-color: #FAF7F0;
+    padding: 30px 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(73, 59, 50, 0.08);
+}
+
+.dashboard-card span {
+    font-size: 35px;
+}
+
+.dashboard-card h3 {
+    color: #795B4A;
+    margin: 15px 0 8px;
+}
+
+.dashboard-card p {
+    color: #79685C;
+}
+
+@media (max-width: 700px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   MEMORYLANE - PLUM & CITRUS SUMMER THEME
+   ========================================= */
+
+:root {
+    --plum: #382747;
+    --berry: #75466B;
+    --lemon: #F5D65B;
+    --lavender: #C7B5DD;
+    --peach: #FFE1C9;
+    --warm-white: #FAF8F5;
+    --white: #FFFFFF;
+    --text: #453B4A;
+    --muted: #817687;
+    --border: #E9E1EC;
+}
+
+/* General */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--warm-white);
+    color: var(--text);
+    font-family: Georgia, serif;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: Arial, sans-serif;
+}
+
+button {
+    transition: 0.25s ease;
+}
+
+/* Navbar */
+
+.navbar {
+    background: var(--plum);
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 4px 18px rgba(56, 39, 71, 0.12);
+}
+
+.logo {
+    color: var(--white);
+    font-size: 27px;
+}
+
+.logo span {
+    color: var(--lemon);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    color: #F7F0FA;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.25s;
+}
+
+nav a:hover {
+    color: var(--lemon);
+}
+
+#welcomeMember {
+    color: var(--lemon);
+}
+
+.add-button,
+.logout-btn {
+    background: var(--lemon);
+    color: var(--plum);
+    border: none;
+    border-radius: 25px;
+    padding: 12px 21px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.add-button:hover,
+.logout-btn:hover {
+    background: var(--peach);
+    transform: translateY(-2px);
+}
+
+/* Hero */
+
+.hero {
+    text-align: center;
+    padding: 110px 20px 115px;
+    background: linear-gradient(
+        135deg,
+        #E9DFF2,
+        #FFE1C9
+    );
+}
+
+.small-heading,
+.section-label {
+    color: var(--berry);
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-family: Arial, sans-serif;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 58px;
+    line-height: 1.25;
+    color: var(--plum);
+}
+
+.hero h1 span {
+    color: var(--berry);
+    font-style: italic;
+}
+
+.hero-description {
+    max-width: 500px;
+    margin: 22px auto 32px;
+    line-height: 1.8;
+    color: #66596B;
+    font-size: 16px;
+}
+
+.explore-button {
+    display: inline-block;
+    background: var(--plum);
+    color: white;
+    padding: 15px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.explore-button:hover {
+    background: var(--berry);
+    color: var(--lemon);
+    transform: translateY(-2px);
+}
+
+/* Family Dashboard */
+
+.family-dashboard {
+    padding: 65px 8%;
+    margin: 35px 0;
+    text-align: center;
+    background: #F0EAF4;
+}
+
+.dashboard-heading h2 {
+    color: var(--plum);
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.dashboard-heading > p:last-child {
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.dashboard-card {
+    background: var(--white);
+    padding: 30px 20px;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    box-shadow: 0 5px 18px rgba(56, 39, 71, 0.06);
+    transition: 0.25s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--lavender);
+}
+
+.dashboard-card span {
+    font-size: 35px;
+}
+
+.dashboard-card h3 {
+    color: var(--plum);
+    margin: 15px 0 8px;
+}
+
+.dashboard-card p {
+    color: var(--muted);
+}
+
+/* Categories and Memories */
+
+.categories,
+.memories {
+    padding: 75px 8%;
+    text-align: center;
+}
+
+.categories h2,
+.memories h2 {
+    color: var(--plum);
+    font-size: 34px;
+    margin-bottom: 38px;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.category-card {
+    background: var(--white);
+    padding: 32px 20px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 15px rgba(56, 39, 71, 0.04);
+    transition: 0.3s;
+}
+
+.category-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--berry);
+    box-shadow: 0 8px 20px rgba(56, 39, 71, 0.09);
+}
+
+.category-card span {
+    font-size: 32px;
+}
+
+.category-card h3 {
+    color: var(--plum);
+    margin: 15px 0 8px;
+}
+
+.category-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Memory Cards */
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    text-align: left;
+}
+
+.memory-card {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 17px;
+    border: 1px solid var(--border);
+    box-shadow: 0 5px 16px rgba(56, 39, 71, 0.06);
+    transition: 0.25s;
+}
+
+.memory-card:hover {
+    border-color: var(--lavender);
+    transform: translateY(-3px);
+}
+
+.memory-card h3 {
+    color: var(--plum);
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.memory-card p {
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.photo-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.memory-photo {
+    width: 100%;
+    max-width: 250px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* Empty State */
+
+.empty-state {
+    background: var(--white);
+    padding: 55px 20px;
+    border-radius: 18px;
+    border: 1px dashed var(--lavender);
+}
+
+.empty-state span {
+    font-size: 42px;
+}
+
+.empty-state h3 {
+    color: var(--plum);
+    margin: 15px 0 10px;
+}
+
+.empty-state p {
+    color: var(--muted);
+}
+
+/* Add Memory Form */
+
+.add-memory-section {
+    padding: 75px 20px;
+    background: #F0EAF4;
+    text-align: center;
+}
+
+.add-memory-section h2,
+.upload-section h2 {
+    color: var(--plum);
+    font-size: 34px;
+    margin-bottom: 30px;
+}
+
+#memoryForm,
+#photoForm {
+    max-width: 550px;
+    margin: auto;
+    padding: 30px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(56, 39, 71, 0.06);
+    text-align: left;
+}
+
+#memoryForm label,
+#photoForm label {
+    display: block;
+    margin: 15px 0 8px;
+    color: var(--plum);
+    font-weight: bold;
+}
+
+#memoryForm input,
+#memoryForm textarea,
+#memoryForm select,
+#photoForm input,
+#photoForm select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #FCFAFD;
+    color: var(--text);
+    font-size: 14px;
+}
+
+#memoryForm input:focus,
+#memoryForm textarea:focus,
+#memoryForm select:focus,
+#photoForm input:focus,
+#photoForm select:focus {
+    outline: none;
+    border-color: var(--berry);
+    box-shadow: 0 0 0 3px rgba(117, 70, 107, 0.10);
+}
+
+#memoryForm textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.save-button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px;
+    background: var(--plum);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.save-button:hover {
+    background: var(--berry);
+    color: var(--lemon);
+}
+
+#formMessage,
+#photoMessage {
+    margin-top: 15px;
+    text-align: center;
+}
+
+/* Photo Upload */
+
+.upload-section {
+    padding: 75px 20px;
+    background: var(--warm-white);
+    text-align: center;
+}
+
+/* Search and Filters */
+
+.search-container {
+    max-width: 500px;
+    margin: 0 auto 30px;
+}
+
+#searchMemory {
+    width: 100%;
+    padding: 14px 20px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: white;
+    font-size: 15px;
+    outline: none;
+}
+
+#searchMemory:focus {
+    border-color: var(--berry);
+    box-shadow: 0 0 8px rgba(117, 70, 107, 0.15);
+}
+
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0 35px;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    border: 1px solid var(--lavender);
+    border-radius: 25px;
+    background: white;
+    color: var(--plum);
+    cursor: pointer;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--plum);
+    border-color: var(--plum);
+    color: var(--lemon);
+}
+
+/* Memory Details Modal */
+
+.memory-modal {
+    background: rgba(35, 23, 44, 0.72);
+}
+
+.memory-modal-content {
+    background: var(--warm-white);
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 40px;
+    border-radius: 20px;
+    position: relative;
+    text-align: center;
+}
+
+.close-modal {
+    color: var(--plum);
+}
+
+.memory-modal-content h2 {
+    color: var(--plum);
+}
+
+.memory-modal-content p {
+    color: var(--muted);
+}
+
+.detail-photos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.detail-photos img {
+    width: 100%;
+    max-width: 280px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+/* Login Page */
+
+.login-container {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(56, 39, 71, 0.10);
+}
+
+.login-container h1 {
+    color: var(--plum);
+}
+
+.login-container p {
+    color: var(--muted);
+}
+
+.login-container input {
+    background: #FCFAFD;
+    border-color: var(--border);
+}
+
+.login-container input:focus {
+    outline: none;
+    border-color: var(--berry);
+}
+
+.login-container button {
+    background: var(--plum);
+    border-radius: 25px;
+}
+
+.login-container button:hover {
+    background: var(--berry);
+    color: var(--lemon);
+}
+
+/* Invitation Page */
+
+.invite-page {
+    background: linear-gradient(
+        135deg,
+        #F0EAF4,
+        #FFE9D8
+    );
+}
+
+.invite-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(56, 39, 71, 0.12);
+}
+
+.invite-icon {
+    color: var(--berry);
+}
+
+.invite-card h1,
+.invite-result h3 {
+    color: var(--plum);
+}
+
+.invite-subtitle {
+    color: var(--muted);
+}
+
+.invite-card label {
+    color: var(--plum);
+}
+
+.invite-card input {
+    background: #FCFAFD;
+    border-color: var(--border);
+}
+
+.invite-card input:focus {
+    border-color: var(--berry);
+}
+
+.generate-btn,
+.invite-result button {
+    background: var(--plum);
+    color: white;
+    border-radius: 25px;
+}
+
+.generate-btn:hover,
+.invite-result button:hover {
+    background: var(--berry);
+    color: var(--lemon);
+}
+
+.invite-result h2 {
+    background: #F0EAF4;
+    color: var(--plum);
+    border: 1px dashed var(--berry);
+}
+
+.back-home {
+    color: var(--berry);
+}
+
+/* Footer */
+
+footer {
+    background: var(--plum);
+    color: #F7F0FA;
+    text-align: center;
+    padding: 28px;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 900px) {
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    .hero {
+        padding: 75px 18px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .category-grid,
+    .dashboard-cards,
+    .memory-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .categories,
+    .memories {
+        padding: 55px 5%;
+    }
+
+    .memory-modal-content {
+        padding: 30px 18px;
+    }
+
+    #memoryForm,
+    #photoForm {
+        padding: 22px;
+    }
+}
+
+/* Accessibility */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--lemon);
+    outline-offset: 3px;
+}
+
+/* Dynamic Family Dashboard */
+
+.dashboard-card h2 {
+    font-size: 38px;
+    color: #75466B;
+    margin: 12px 0;
+    font-weight: 700;
+}
+
+.dashboard-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(56, 39, 71, 0.12);
+}
+
+/* Latest Family Memories */
+
+.latest-memories {
+    padding: 65px 8%;
+    text-align: center;
+    background: #FAF8F5;
+}
+
+.latest-memories h2 {
+    color: #382747;
+    margin: 12px 0;
+}
+
+.latest-description {
+    color: #756B78;
+    margin-bottom: 30px;
+}
+
+.latest-memory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin: 30px 0;
+    text-align: left;
+}
+
+.latest-memory-card {
+    background: #FFFFFF;
+    border: 1px solid #C7B5DD;
+    border-radius: 16px;
+    padding: 25px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.latest-memory-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(56, 39, 71, 0.12);
+}
+
+.latest-memory-card h3 {
+    color: #382747;
+    margin: 15px 0 10px;
+}
+
+.latest-memory-card p {
+    color: #756B78;
+    line-height: 1.6;
+}
+
+.latest-category {
+    display: inline-block;
+    background: #FFE1C9;
+    color: #75466B;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.latest-memory-card .latest-date {
+    color: #75466B;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.latest-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 35px;
+    color: #75466B;
+}
+
+.latest-empty span {
+    font-size: 35px;
+}
+
+@media (max-width: 768px) {
+    .latest-memory-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .latest-memories {
+        padding: 45px 5%;
+    }
+}
+
+/* Latest memory photo previews */
+.latest-image-container {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #C7B5DD, #FFE1C9);
+    border-radius: 14px;
+}
+
+.latest-image-container span {
+    font-size: 55px;
+    color: #382747;
+}
+
+.latest-memory-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.latest-memory-content {
+    padding: 15px;
+}
+
+.latest-memory-card {
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.latest-memory-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(56, 39, 71, 0.15);
+}
+
+/* ==========================================
+   MEMORYLANE - FINAL SCRAPBOOK DESIGN
+   ========================================== */
+
+/* Main section improvements */
+
+.categories,
+.memories,
+.latest-memories {
+    max-width: 1500px;
+    margin: auto;
+}
+
+/* Elegant category cards */
+
+.category-card {
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(145deg, #FFFFFF, #F8F3FA);
+    border-radius: 20px;
+    padding: 30px 22px;
+}
+
+.category-card span {
+    background: #F0EAF4;
+    width: 65px;
+    height: 65px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+}
+
+.category-card h3 {
+    font-size: 19px;
+}
+
+/* Beautiful memory cards */
+
+.memory-card {
+    padding: 0;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #FFFFFF;
+    box-shadow: 0 5px 20px rgba(56, 39, 71, 0.06);
+}
+
+.memory-card h3 {
+    padding: 22px 22px 0;
+    font-size: 22px;
+}
+
+.memory-card > p {
+    padding: 0 22px;
+}
+
+.memory-card .photo-container {
+    padding: 0 22px 18px;
+}
+
+.memory-photo {
+    border-radius: 13px;
+    max-width: 100%;
+}
+
+.memory-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(56, 39, 71, 0.12);
+}
+
+/* Memory action buttons */
+
+.edit-button,
+.delete-button {
+    margin: 5px 8px 15px 20px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 22px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.edit-button {
+    background: #F0EAF4;
+    color: #382747;
+}
+
+.edit-button:hover {
+    background: #C7B5DD;
+}
+
+.delete-button {
+    background: #FFE1C9;
+    color: #75466B;
+}
+
+.delete-button:hover {
+    background: #F5D65B;
+}
+
+/* Latest memory scrapbook cards */
+
+.latest-memory-card {
+    padding: 12px;
+    border: 1px solid #E9E1EC;
+    border-radius: 20px;
+    background: white;
+}
+
+.latest-image-container {
+    height: 210px;
+    border-radius: 14px;
+}
+
+.latest-memory-content {
+    padding: 15px 8px 10px;
+}
+
+.latest-memory-content h3 {
+    font-size: 21px;
+    line-height: 1.4;
+}
+
+.latest-memory-content p {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* Dashboard improvements */
+
+.family-dashboard {
+    border-radius: 24px;
+    margin: 35px 5%;
+    padding: 65px 6%;
+}
+
+.dashboard-card {
+    border-radius: 20px;
+    padding: 35px 20px;
+}
+
+.dashboard-card h2 {
+    font-size: 42px;
+}
+
+/* Form improvements */
+
+#memoryForm,
+#photoForm {
+    border-radius: 22px;
+    padding: 35px;
+}
+
+#memoryForm input,
+#memoryForm textarea,
+#memoryForm select,
+#photoForm input,
+#photoForm select {
+    transition: border-color 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+/* Better buttons */
+
+.add-button,
+.logout-btn,
+.save-button,
+.explore-button,
+.filter-btn {
+    transition: all 0.25s ease;
+}
+
+.save-button:hover {
+    transform: translateY(-2px);
+}
+
+/* Better navigation on smaller screens */
+
+@media (max-width: 900px) {
+    .navbar {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+}
+
+/* Mobile layout */
+
+@media (max-width: 700px) {
+
+    .hero {
+        padding: 70px 18px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .categories,
+    .memories,
+    .latest-memories {
+        padding: 45px 18px;
+    }
+
+    .categories h2,
+    .memories h2 {
+        font-size: 28px;
+    }
+
+    .category-grid,
+    .memory-grid,
+    .dashboard-cards,
+    .latest-memory-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .family-dashboard {
+        margin: 20px 12px;
+        padding: 40px 18px;
+    }
+
+    .memory-card h3 {
+        font-size: 20px;
+    }
+
+    .memory-photo {
+        height: 180px;
+    }
+
+    .latest-image-container {
+        height: 190px;
+    }
+
+    #memoryForm,
+    #photoForm {
+        padding: 22px;
+    }
+
+    .filter-buttons {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        padding: 9px 14px;
+        font-size: 12px;
+    }
+
+    .navbar {
+        padding: 18px 15px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+}
+
+/* ===================================
+   MEMORYLANE FAMILY PHOTO GALLERY
+   =================================== */
+
+.family-gallery {
+    padding: 75px 8%;
+    text-align: center;
+    background: #F0EAF4;
+}
+
+.family-gallery h2 {
+    color: #382747;
+    font-size: 34px;
+    margin: 12px 0;
+}
+
+.gallery-description {
+    color: #817687;
+    margin-bottom: 35px;
+    line-height: 1.7;
+}
+
+.family-photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    text-align: left;
+}
+
+.gallery-photo-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #E9E1EC;
+    box-shadow: 0 5px 18px rgba(56, 39, 71, 0.07);
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.gallery-photo-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(56, 39, 71, 0.13);
+}
+
+.gallery-photo-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-photo-details {
+    padding: 18px;
+}
+
+.gallery-photo-details h3 {
+    color: #382747;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.gallery-photo-details p {
+    color: #75466B;
+    font-size: 13px;
+}
+
+.gallery-empty {
+    grid-column: 1 / -1;
+    padding: 45px 20px;
+    background: white;
+    border-radius: 18px;
+    color: #75466B;
+    text-align: center;
+}
+
+.gallery-empty span {
+    font-size: 40px;
+}
+
+.gallery-empty h3 {
+    margin: 15px 0 10px;
+    color: #382747;
+}
+
+.gallery-empty p {
+    color: #817687;
+}
+
+/* Full-size photo viewer */
+
+.photo-lightbox {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    inset: 0;
+    background: rgba(35, 23, 44, 0.94);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 50px 20px;
+}
+
+.photo-lightbox img {
+    max-width: 90%;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+}
+
+.photo-lightbox p {
+    color: white;
+    margin-top: 20px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.close-photo-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 42px;
+    cursor: pointer;
+}
+
+/* Responsive gallery */
+
+@media (max-width: 900px) {
+    .family-photo-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .family-gallery {
+        padding: 50px 18px;
+    }
+
+    .family-gallery h2 {
+        font-size: 28px;
+    }
+
+    .family-photo-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-photo-card img {
+        height: 220px;
+    }
+
+    .photo-lightbox img {
+        max-width: 100%;
+    }
+}
+
+/* =================================
+   MEMORYLANE FAMILY PHOTO GALLERY
+================================= */
+
+.family-gallery {
+    max-width: 1150px;
+    margin: 70px auto;
+    padding: 35px 25px;
+    text-align: center;
+}
+
+.family-gallery h2 {
+    color: var(--plum);
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.gallery-description {
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+.family-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.gallery-photo-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gallery-photo-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(56, 39, 71, 0.13);
+}
+
+.gallery-photo-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-photo-details {
+    padding: 16px;
+}
+
+.gallery-photo-details h3 {
+    color: var(--plum);
+    margin: 0 0 8px;
+}
+
+.gallery-photo-details p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 14px;
+}
+
+.gallery-empty {
+    grid-column: 1 / -1;
+    padding: 40px 20px;
+    color: var(--muted);
+}
+
+.gallery-empty span {
+    font-size: 40px;
+    color: var(--berry);
+}
+
+.gallery-empty h3 {
+    color: var(--plum);
+}
+
+/* Full-size photo viewer */
+
+.photo-lightbox {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(23, 15, 30, 0.92);
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.photo-lightbox-content {
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+}
+
+.photo-lightbox-content img {
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.photo-lightbox-content p {
+    color: white;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+.close-photo-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .family-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .gallery-photo-card img {
+        height: 180px;
+    }
+}
+
+@media (max-width: 480px) {
+    .family-gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .family-gallery h2 {
+        font-size: 25px;
+    }
+}
+
+/* ==========================================
+   MEMORYLANE - SCRAPBOOK MEMORY EXPERIENCE
+========================================== */
+
+.memory-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    background: rgba(30, 20, 38, 0.78);
+    backdrop-filter: blur(7px);
+    overflow-y: auto;
+    padding: 35px 15px;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.scrapbook-modal {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+    padding: 55px 55px 35px;
+    background: var(--warm-white);
+    border: 1px solid var(--lavender);
+    border-radius: 20px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.25);
+    animation: scrapbookAppear 0.3s ease;
+}
+
+@keyframes scrapbookAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.close-modal {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: var(--plum);
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.close-modal:hover {
+    background: var(--berry);
+    transform: rotate(90deg);
+}
+
+.scrapbook-header {
+    text-align: center;
+    padding: 10px 15px 25px;
+}
+
+.scrapbook-header .section-label {
+    color: var(--berry);
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.scrapbook-heart {
+    display: block;
+    color: var(--berry);
+    font-size: 38px;
+    margin: 12px 0;
+}
+
+.scrapbook-header h2 {
+    color: var(--plum);
+    font-size: 35px;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.scrapbook-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.meta-divider {
+    color: var(--lemon);
+    font-size: 22px;
+}
+
+.scrapbook-divider {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--lavender),
+        var(--lemon),
+        var(--lavender),
+        transparent
+    );
+    margin: 10px 0 30px;
+}
+
+.scrapbook-story {
+    max-width: 680px;
+    margin: 0 auto 40px;
+    padding: 25px;
+    background: white;
+    border-left: 4px solid var(--berry);
+    border-radius: 10px;
+}
+
+.scrapbook-story h3 {
+    color: var(--plum);
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.scrapbook-story p {
+    color: var(--text);
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.scrapbook-gallery-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.scrapbook-gallery-heading h3 {
+    color: var(--plum);
+    font-size: 25px;
+}
+
+.detail-photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.scrapbook-photo-item {
+    position: relative;
+    background: white;
+    padding: 10px 10px 35px;
+    border-radius: 8px;
+    box-shadow: 0 5px 18px rgba(56, 39, 71, 0.10);
+    cursor: pointer;
+    transition: transform 0.25s ease;
+}
+
+.scrapbook-photo-item:hover {
+    transform: translateY(-5px) rotate(-1deg);
+}
+
+.scrapbook-photo-item img {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.scrapbook-photo-number {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: var(--berry);
+    font-size: 13px;
+    font-style: italic;
+}
+
+.scrapbook-no-photos {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 45px 15px;
+    background: white;
+    border-radius: 12px;
+    color: var(--muted);
+}
+
+.scrapbook-no-photos span {
+    color: var(--berry);
+    font-size: 42px;
+}
+
+.scrapbook-no-photos h3 {
+    color: var(--plum);
+}
+
+.photo-loading,
+.photo-error {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+}
+
+.scrapbook-footer {
+    text-align: center;
+    color: var(--berry);
+    font-style: italic;
+    padding-top: 35px;
+    margin-top: 35px;
+    border-top: 1px solid var(--border);
+}
+
+@media (max-width: 600px) {
+
+    .memory-modal {
+        padding: 12px;
+    }
+
+    .scrapbook-modal {
+        padding: 55px 18px 25px;
+    }
+
+    .scrapbook-header h2 {
+        font-size: 27px;
+    }
+
+    .scrapbook-story {
+        padding: 18px;
+    }
+
+    .detail-photos {
+        grid-template-columns: 1fr;
+    }
+
+    .scrapbook-photo-item img {
+        height: 230px;
+    }
+}
+/* FAMILY MEMORY TIMELINE */
+
+.family-timeline {
+    padding: 65px 8%;
+    background: var(--warm-white);
+}
+
+.family-timeline h2 {
+    color: var(--plum);
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.timeline-description {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 40px;
+}
+
+.timeline-year {
+    max-width: 850px;
+    margin: 35px auto;
+    position: relative;
+    padding-left: 30px;
+    border-left: 3px solid var(--lavender);
+}
+
+.timeline-year-heading {
+    color: var(--berry);
+    font-size: 28px;
+    margin-bottom: 22px;
+}
+
+.timeline-memory-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+}
+
+.timeline-memory-card::before {
+    content: "";
+    position: absolute;
+    left: -39px;
+    top: 27px;
+    width: 14px;
+    height: 14px;
+    background: var(--lemon);
+    border: 3px solid var(--berry);
+    border-radius: 50%;
+}
+
+.timeline-memory-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(56, 39, 71, 0.10);
+}
+
+.timeline-date {
+    color: var(--berry);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.timeline-memory-card h4 {
+    color: var(--plum);
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.timeline-category {
+    display: inline-block;
+    background: var(--peach);
+    color: var(--plum);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.timeline-memory-description {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.timeline-empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 30px;
+}
+
+@media (max-width: 600px) {
+
+    .family-timeline {
+        padding: 45px 6%;
+    }
+
+    .timeline-year {
+        padding-left: 22px;
+    }
+
+    .timeline-year-heading {
+        font-size: 23px;
+    }
+
+    .timeline-memory-card::before {
+        left: -31px;
+    }
+
+}

@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemoryLane | Our Family Story</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <h2 class="logo">MemoryLane <span>♡</span></h2>
+
+        <nav>
+    <a href="#home">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#memories">Memories</a>
+            <a href="#familyGallery">Gallery</a>
+    <a href="invite.html" id="adminInviteLink" style="display: none;">
+        Invite Family ❤️
+    </a>
+
+    <span id="welcomeMember"></span>
+    <button id="logoutButton" class="logout-btn">Logout</button>
+</nav>
+
+        <button class="add-button" onclick="document.getElementById('add-memory').scrollIntoView({behavior: 'smooth'})">
+            + Add Memory
+        </button>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <p class="small-heading">OUR LITTLE CORNER OF HAPPINESS</p>
+
+            <h1>Every family has a story.<br>
+                <span>Here's ours.</span>
+            </h1>
+
+            <p class="hero-description">
+                A little place to keep our favourite moments,
+                beautiful memories and stories together.
+            </p>
+
+            <a href="#memories" class="explore-button">
+                Explore Our Memories →
+            </a>
+        </section>
+
+
+<section class="family-dashboard" id="dashboard">
+
+    <div class="dashboard-heading">
+        <p class="section-label">A PLACE FOR OUR FAMILY</p>
+        <h2>Our Family Dashboard ♡</h2>
+        <p>Every photograph holds a story. Every memory brings us closer.</p>
+    </div>
+
+    <div class="dashboard-cards">
+
+        <div class="dashboard-card">
+            <span>📖</span>
+            <h3>Our Memories</h3>
+            <h2 id="totalMemories">0</h2>
+            <p>Beautiful family stories saved</p>
+        </div>
+
+        <div class="dashboard-card">
+            <span>📸</span>
+            <h3>Family Photos</h3>
+            <h2 id="totalPhotos">0</h2>
+            <p>Moments captured forever</p>
+        </div>
+
+        <div class="dashboard-card">
+            <span>💗</span>
+            <h3>Memory Categories</h3>
+            <h2 id="totalCategories">0</h2>
+            <p>Different chapters of our story</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="latest-memories" id="latestMemories">
+
+    <p class="section-label">FRESHLY ADDED WITH LOVE</p>
+    <h2>Our Latest Memories ♡</h2>
+    <p class="latest-description">
+        A little glimpse of the beautiful moments we've recently saved.
+    </p>
+
+    <div id="latestMemoryGrid" class="latest-memory-grid">
+        <p>Loading our latest memories...</p>
+    </div>
+
+    <a href="#memories" class="explore-button">
+        Explore All Memories →
+    </a>
+
+</section>
+
+
+
+
+        <section class="categories" id="categories">
+            <p class="section-label">EXPLORE OUR WORLD</p>
+            <h2>Little moments, big memories</h2>
+
+            <div class="category-grid">
+                <div class="category-card">
+                    <span>✈️</span>
+                    <h3>Family Trips</h3>
+                    <p>Our adventures together</p>
+                </div>
+
+                <div class="category-card">
+                    <span>🎂</span>
+                    <h3>Birthdays</h3>
+                    <p>Another year of happiness</p>
+                </div>
+
+                <div class="category-card">
+                    <span>🪔</span>
+                    <h3>Festivals</h3>
+                    <p>Celebrations and traditions</p>
+                </div>
+
+                <div class="category-card">
+                    <span>🏡</span>
+                    <h3>Family Gatherings</h3>
+                    <p>Everyone under one roof</p>
+                </div>
+
+                <div class="category-card">
+                    <span>🧸</span>
+                    <h3>Childhood</h3>
+                    <p>Memories from little days</p>
+                </div>
+
+                <div class="category-card">
+                    <span>💗</span>
+                    <h3>Special Moments</h3>
+                    <p>Moments close to our hearts</p>
+                </div>
+            </div>
+        </section>
+
+<section class="family-gallery" id="familyGallery">
+
+    <p class="section-label">MOMENTS THROUGH OUR LENS</p>
+    <h2>Our Family Gallery ♡</h2>
+
+    <p class="gallery-description">
+        A collection of little moments that mean the world to us.
+    </p>
+
+    <div id="familyGalleryGrid" class="family-gallery-grid">
+        <p>Loading our family photographs...</p>
+    </div>
+
+</section>
+
+<!-- Family Timeline Section -->
+<section class="family-timeline" id="familyTimeline">
+    <div class="section-heading">
+        <span class="section-tag">OUR STORY THROUGH TIME</span>
+        <h2>Our Family Journey ♡</h2>
+        <p>Every year holds a collection of beautiful moments.</p>
+    </div>
+
+    <div id="familyTimelineContent" class="family-timeline-content">
+        <p class="timeline-empty">
+            Your family story will begin with your first memory ♡
+        </p>
+    </div>
+</section>
+
+<section class="add-memory-section" id="add-memory">
+    <p class="section-label">SAVE YOUR SPECIAL MOMENTS</p>
+    <h2>Add a Family Memory</h2>
+
+    <form id="memoryForm">
+
+        <label>Memory Title</label>
+        <input type="text" id="title"
+               placeholder="Example: Family Vacation" required>
+
+        <label>Description</label>
+        <textarea id="description"
+                  placeholder="Write about this beautiful moment..."
+                  required></textarea>
+
+        <label>Category</label>
+        <select id="category" required>
+            <option value="">Select a category</option>
+            <option value="Family Trips">Family Trips</option>
+            <option value="Birthdays">Birthdays</option>
+            <option value="Festivals">Festivals</option>
+            <option value="Family Gatherings">Family Gatherings</option>
+            <option value="Childhood">Childhood</option>
+            <option value="Special Moments">Special Moments</option>
+        </select>
+
+        <label>Memory Date</label>
+        <input type="date" id="memoryDate" required>
+
+        <button type="submit" class="save-button">
+            Save Memory ♡
+        </button>
+
+        <p id="formMessage"></p>
+
+    </form>
+</section>
+
+<section class="upload-section" id="upload">
+    <p class="section-label">KEEP THE MOMENT ALIVE</p>
+    <h2>Upload a Family Photo</h2>
+
+    <form id="photoForm">
+
+        <label>Select a Memory</label>
+        <select id="photoMemoryId" required>
+            <option value="">Choose a memory</option>
+        </select>
+
+        <label>Choose Your Photo</label>
+        <input
+            type="file"
+            id="photoFile"
+            accept="image/*"
+            required
+        >
+
+        <button type="submit" class="save-button">
+            Upload Photo ♡
+        </button>
+
+        <p id="photoMessage"></p>
+
+    </form>
+</section>
+
+        <section class="memories" id="memories">
+            <p class="section-label">A COLLECTION OF LOVE</p>
+            <h2>Our beautiful memories</h2>
+            <div class="search-container">
+    <input
+        type="text"
+        id="searchMemory"
+        placeholder="Search your family memories..."
+    >
+</div>
+            <div class="filter-buttons">
+    <button class="filter-btn active" onclick="filterMemories('All')">All</button>
+    <button class="filter-btn" onclick="filterMemories('Family Trips')">Family Trips</button>
+    <button class="filter-btn" onclick="filterMemories('Birthdays')">Birthdays</button>
+    <button class="filter-btn" onclick="filterMemories('Festivals')">Festivals</button>
+    <button class="filter-btn" onclick="filterMemories('Family Gatherings')">Family Gatherings</button>
+    <button class="filter-btn" onclick="filterMemories('Childhood')">Childhood</button>
+    <button class="filter-btn" onclick="filterMemories('Special Moments')">Special Moments</button>
+</div>
+            <div class="empty-state">
+                <span>📷</span>
+                <h3>Our story begins here</h3>
+                <p>
+                    Your family's photos and memories
+                    will appear here.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Made with love, for the people who mean everything. ♡
+    
+
+<!-- Scrapbook Memory Details Modal -->
+<div id="memoryModal" class="memory-modal">
+
+    <div class="memory-modal-content scrapbook-modal">
+
+        <button
+            class="close-modal"
+            type="button"
+            onclick="closeMemoryDetails()">
+            &times;
+        </button>
+
+        <div class="scrapbook-header">
+            <p class="section-label">A LITTLE PIECE OF OUR STORY</p>
+            <span class="scrapbook-heart">♡</span>
+            <h2 id="detailTitle"></h2>
+            <div class="scrapbook-meta">
+                <span id="detailCategory"></span>
+                <span class="meta-divider">·</span>
+                <span id="detailDate"></span>
+            </div>
+        </div>
+
+        <div class="scrapbook-divider"></div>
+
+        <div class="scrapbook-story">
+            <h3>The Story Behind This Memory</h3>
+            <p id="detailDescription"></p>
+        </div>
+
+        <div class="scrapbook-gallery-heading">
+            <p class="section-label">CAPTURED MOMENTS</p>
+            <h3>Memories to treasure ♡</h3>
+        </div>
+
+        <div id="detailPhotos" class="detail-photos">
+            Loading photographs...
+        </div>
+
+        <div class="scrapbook-footer">
+            Made with love, remembered forever. ♡
+        </div>
+
+    </div>
+
+</div>
+
+<div id="photoLightbox" class="photo-lightbox">
+    <button id="closePhotoLightbox" class="close-photo-lightbox" type="button">&times;</button>
+    <div class="photo-lightbox-content">
+        <img id="lightboxImage" src="" alt="Family photograph">
+        <p id="lightboxCaption"></p>
+    </div>
+</div>
+    </footer>
+
+<!-- Full-size Photo Viewer -->
+<div id="photoLightbox" class="photo-lightbox">
+    <div class="photo-lightbox-content">
+        <button
+            id="closePhotoLightbox"
+            class="close-photo-lightbox"
+            type="button"
+            aria-label="Close photo viewer"
+        >
+            &times;
+        </button>
+
+        <img id="lightboxImage" src="" alt="Family memory">
+
+        <p id="lightboxCaption"></p>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
